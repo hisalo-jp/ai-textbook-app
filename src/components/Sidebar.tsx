@@ -148,6 +148,29 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           })}
         </div>
 
+        {/* コミュニティ管理へのリンク */}
+        <div className="mt-8 pt-6 border-t border-gray-300">
+          <Link
+            href="/community/admin"
+            onClick={onClose}
+            className={`block p-3 rounded-lg transition-colors duration-200 ${
+              pathname.startsWith('/community')
+                ? 'bg-purple-100 text-purple-700 border-l-4 border-purple-500'
+                : 'text-gray-700 hover:bg-gray-200'
+            }`}
+          >
+            <div className="flex items-center">
+              <span className="text-lg mr-3">👥</span>
+              <div className="flex-1">
+                <div className="font-medium">コミュニティ管理</div>
+                <div className="text-xs text-gray-500 mt-1">
+                  メンバーと投稿の管理
+                </div>
+              </div>
+            </div>
+          </Link>
+        </div>
+
         {/* 学習進捗の表示エリア */}
         <div className="mt-8 pt-6 border-t border-gray-300">
           <h3 className="text-sm font-semibold text-gray-600 mb-3">学習進捗</h3>
